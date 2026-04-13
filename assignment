@@ -1,0 +1,51 @@
+dEFINITION
+Savings Goal: Initialize and save the user's financial target.
+
+Savings Progress: Track and update the money contributed toward the goal.
+
+Savings Goal Status: Monitor how close the user is to reaching their target.
+
+Savings Goal Notification: Alert the user if a deadline is near and the goal is incomplete.
+
+Variable Definitions
+User ID: Unique identifier for the account holder.
+
+Target Amount: The total dollar amount the user intends to save.
+
+Target Date: The deadline for reaching the savings goal.
+
+Amount Saved: The current balance accumulated toward the specific goal.
+
+
+
+ //Setup a new savings target
+FUNCTION CreateGoal():
+    INPUT UserID, TargetAmount, TargetDate
+    CREATE GoalRecord
+    STORE UserID, TargetAmount, TargetDate, and AmountSaved (set to 0)
+    RETURN "Success: Goal has been established."
+
+//Update the amount saved
+FUNCTION UpdateProgress():
+    RETRIEVE UserID and AmountSaved
+    INPUT DepositAmount
+    UPDATE AmountSaved = AmountSaved + DepositAmount
+    STORE updated AmountSaved
+    RETURN AmountSaved
+
+// Monitor status and handle alerts
+FUNCTION CheckGoalStatus():
+    RETRIEVE TargetAmount, AmountSaved, TargetDate, and CurrentDate
+    
+// Check if goal is already met
+    IF AmountSaved >= TargetAmount THEN
+        RETURN "Goal Met"
+    
+// Check if goal is NOT met and date is approaching (within 7 days)
+    ELSE IF (TargetDate - CurrentDate) <= 7 DAYS THEN
+        COMPOSE Notification "Reminder: Your goal date is approaching and your target has not been met."
+        SEND Notification to User
+    END IF
+    
+    RETURN "Status Check Complete"
+
